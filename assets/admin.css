@@ -1,0 +1,794 @@
+/* NoticeCraft editable stylesheet. */
+
+.noticecraft-wrap {
+    max-width: 1480px;
+    margin: 20px 24px 40px 0;
+    color: #27304b;
+}
+.noticecraft-wrap * {
+    box-sizing: border-box;
+}
+.noticecraft-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e8eaf3;
+    border-radius: 16px;
+    padding: 16px 22px;
+    box-shadow: 0 5px 24px #262a5210;
+}
+.noticecraft-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 22px;
+    color: #503ac7;
+}
+.noticecraft-brand .dashicons {
+    font-size: 26px;
+    width: 26px;
+    height: 26px;
+}
+.noticecraft-version {
+    font-size: 11px;
+    color: #8588a5;
+    background: #f0effb;
+    border-radius: 20px;
+    padding: 4px 9px;
+}
+.noticecraft-links {
+    display: flex;
+    gap: 22px;
+}
+.noticecraft-links a {
+    color: #4b5270;
+    text-decoration: none;
+    font-weight: 600;
+}
+.noticecraft-heading {
+    margin: 26px 0;
+}
+.noticecraft-heading h1 {
+    font-size: 29px;
+    font-weight: 800;
+    color: #24234c;
+    margin: 0 0 7px;
+}
+.noticecraft-heading p {
+    font-size: 14px;
+    color: #7c829b;
+    margin: 0;
+}
+.noticecraft-hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: center;
+    padding: 40px;
+    border-radius: 22px;
+    background: linear-gradient(120deg,#292064,#6745d7 75%,#9570f4);
+    color: white;
+    overflow: hidden;
+}
+.noticecraft-hero small {
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #d7cbff;
+}
+.noticecraft-hero h2 {
+    font-size: 30px;
+    color: white;
+    margin: 12px 0;
+}
+.noticecraft-hero p {
+    max-width: 550px;
+    color: #e3dfff;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.noticecraft-hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+    justify-content: center;
+    min-width: 270px;
+    background: #ffffff1e;
+    border: 1px solid #ffffff40;
+    border-radius: 20px;
+    padding: 26px;
+    transform: rotate(-5deg);
+}
+.noticecraft-hero-visual span {
+    background: #ffce4c;
+    color: #292064;
+    padding: 7px 14px;
+    font-weight: 800;
+    border-radius: 6px;
+}
+.noticecraft-hero-visual strong {
+    font-size: 26px;
+}
+.noticecraft-hero-visual em {
+    font-style: normal;
+    background: white;
+    color: #4631a0;
+    padding: 10px 18px;
+    border-radius: 9px;
+    font-weight: 800;
+}
+.noticecraft-btn {
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #6549d5;
+    color: white!important;
+    text-decoration: none;
+    padding: 11px 18px;
+    font-weight: 700;
+    min-height: 40px;
+}
+.noticecraft-btn:hover {
+    background: #4e36b7;
+    color: #fff;
+}
+.noticecraft-btn-white {
+    background: white;
+    color: #5036be!important;
+    margin-top: 10px;
+}
+.noticecraft-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+.noticecraft-stats>div {
+    background: white;
+    padding: 23px;
+    border: 1px solid #e9eaf4;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.noticecraft-stats span {
+    color: #737a95;
+    font-weight: 600;
+}
+.noticecraft-stats strong {
+    font-size: 33px;
+    color: #322b71;
+}
+.noticecraft-panel,.noticecraft-gallery,.noticecraft-workspace {
+    background: white;
+    border: 1px solid #e8eaf3;
+    border-radius: 17px;
+    padding: 24px;
+    margin: 20px 0;
+    box-shadow: 0 4px 20px #1f255508;
+}
+.noticecraft-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.noticecraft-panel-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #282449;
+}
+.noticecraft-panel-heading p {
+    margin: 6px 0 0;
+    color: #7e8499;
+}
+.noticecraft-table-wrap {
+    overflow-x: auto;
+}
+.noticecraft-table-wrap table {
+    border: 0;
+    box-shadow: none;
+}
+.noticecraft-table-wrap th,.noticecraft-table-wrap td {
+    padding: 15px;
+}
+.noticecraft-status {
+    padding: 5px 11px;
+    border-radius: 30px;
+    background: #f1f2f6;
+    color: #677083;
+    font-weight: 700;
+}
+.noticecraft-status.noticecraft-live {
+    background: #dcf9e8;
+    color: #13854e;
+}
+.noticecraft-delete {
+    color: #bf3545;
+}
+.noticecraft-toolbar {
+    display: flex;
+    gap: 20px;
+    align-items: end;
+    background: white;
+    padding: 17px 20px;
+    border: 1px solid #e9eaf3;
+    border-radius: 14px;
+}
+.noticecraft-toolbar>label:first-child {
+    flex: 1;
+    font-weight: 700;
+}
+.noticecraft-toolbar input[type=text],.noticecraft-toolbar input:not([type]) {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin-top: 6px;
+}
+.noticecraft-toggle {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+.noticecraft-type-tabs {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+.noticecraft-type-tab {
+    padding: 17px 12px;
+    border-radius: 13px;
+    border: 2px solid #e6e6f2;
+    background: white;
+    color: #444665;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 14px;
+}
+.noticecraft-type-tab.active {
+    background: #f0ebff;
+    border-color: #7358dc;
+    color: #5638bd;
+}
+.noticecraft-gallery-actions {
+    display: flex;
+    gap: 8px;
+}
+.noticecraft-gallery-actions input,.noticecraft-gallery-actions select {
+    min-height: 38px;
+}
+.noticecraft-template-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+    max-height: 670px;
+    overflow: auto;
+    padding: 3px;
+}
+.noticecraft-template-card {
+    border: 2px solid #e9eaf2;
+    background: #fff;
+    border-radius: 13px;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    transition: border-color .15s,transform .15s;
+}
+.noticecraft-template-card:hover {
+    border-color: #a390ee;
+    transform: translateY(-2px);
+}
+.noticecraft-template-card.active {
+    border-color: #6947d9;
+    box-shadow: 0 0 0 2px #6947d91b;
+}
+.noticecraft-template-card .noticecraft-card-preview {
+    height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f8fc;
+    overflow: hidden;
+    padding: 8px;
+    pointer-events: none;
+}
+.noticecraft-template-card .noticecraft-card-preview .noticecraft-notice {
+    font-size: 11px!important;
+    max-height: 105px;
+}
+.noticecraft-template-card .noticecraft-card-preview .noticecraft-inner {
+    padding: 8px!important;
+    gap: 6px!important;
+}
+.noticecraft-template-card .noticecraft-card-preview .noticecraft-button {
+    padding: 5px 7px!important;
+}
+.noticecraft-template-card .noticecraft-card-preview .noticecraft-close {
+    display: none;
+}
+.noticecraft-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    color: #343454;
+}
+.noticecraft-card-meta small {
+    color: #8589a2;
+}
+.noticecraft-device-controls {
+    display: flex;
+    background: #f0eff8;
+    border-radius: 9px;
+    padding: 4px;
+}
+.noticecraft-device-controls button {
+    border: 0;
+    background: transparent;
+    border-radius: 7px;
+    padding: 8px 13px;
+    cursor: pointer;
+}
+.noticecraft-device-controls button.active {
+    background: white;
+    color: #6040c4;
+    box-shadow: 0 2px 6px #0001;
+    font-weight: 700;
+}
+.noticecraft-preview-stage {
+    background: #eef0f8;
+    border-radius: 14px;
+    padding: 26px;
+    display: flex;
+    justify-content: center;
+    min-height: 255px;
+}
+.noticecraft-preview-browser {
+    width: 100%;
+    max-width: 100%;
+    background: white;
+    border-radius: 11px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px #2e35521c;
+    transition: max-width .2s;
+}
+.noticecraft-preview-browser.noticecraft-tablet {
+    max-width: 768px;
+}
+.noticecraft-preview-browser.noticecraft-mobile {
+    max-width: 390px;
+}
+.noticecraft-browser-chrome {
+    height: 31px;
+    background: #fafbfe;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px;
+    border-bottom: 1px solid #eee;
+}
+.noticecraft-browser-chrome span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ffb4ac;
+}
+.noticecraft-browser-chrome span:nth-child(2) {
+    background: #f8db85;
+}
+.noticecraft-browser-chrome span:nth-child(3) {
+    background: #a3e6bc;
+}
+.noticecraft-browser-chrome small {
+    margin: auto;
+    color: #9ca4b6;
+}
+.noticecraft-preview-site {
+    min-height: 200px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.noticecraft-site-filler {
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+.noticecraft-site-filler span {
+    height: 13px;
+    border-radius: 12px;
+    background: #e8ebf4;
+}
+.noticecraft-site-filler span:nth-child(2) {
+    width: 80%;
+}
+.noticecraft-site-filler span:nth-child(3) {
+    width: 60%;
+}
+.noticecraft-preview-site #noticecraft-live-preview {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-notice {
+    max-width: 100%;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating {
+    box-shadow: 0 8px 30px #0002;
+}
+.noticecraft-settings {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    border: 1px solid #e9eaf2;
+    border-radius: 13px;
+    overflow: hidden;
+    margin-top: 24px;
+    min-height: 350px;
+}
+.noticecraft-settings-nav {
+    background: #f7f7fc;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-right: 1px solid #e9eaf2;
+}
+.noticecraft-settings-nav button {
+    text-align: left;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #555d7b;
+    padding: 13px;
+    cursor: pointer;
+    font-weight: 700;
+}
+.noticecraft-settings-nav button.active {
+    background: #eae4ff;
+    color: #5d40bd;
+}
+.noticecraft-settings-body {
+    padding: 25px;
+}
+.noticecraft-settings-panel h3 {
+    margin: 0 0 20px;
+    font-size: 19px;
+}
+.noticecraft-fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+.noticecraft-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.noticecraft-field label {
+    font-weight: 700;
+    color: #39405a;
+}
+.noticecraft-field input:not([type=checkbox]),.noticecraft-field textarea,.noticecraft-field select {
+    width: 100%;
+    max-width: 100%;
+    border: 1px solid #d9ddec;
+    border-radius: 8px;
+    min-height: 38px;
+}
+.noticecraft-field input[type=checkbox] {
+    align-self: start;
+}
+.noticecraft-field small {
+    color: #8288a0;
+}
+.noticecraft-media-row {
+    display: flex;
+    gap: 6px;
+}
+.noticecraft-media-row input {
+    flex: 1;
+    min-width: 0;
+}
+.noticecraft-footer-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 25px 0;
+}
+.noticecraft-footer-actions a {
+    color: #6851bb;
+}
+@media(max-width:1100px) {
+    .noticecraft-template-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .noticecraft-fields {
+        grid-template-columns: 1fr;
+    }
+}
+@media(max-width:782px) {
+    .noticecraft-wrap {
+        margin-right: 10px;
+    }
+    .noticecraft-hero {
+        padding: 25px;
+    }
+    .noticecraft-hero-visual {
+        display: none;
+    }
+    .noticecraft-type-tabs {
+        grid-template-columns: 1fr;
+    }
+    .noticecraft-template-grid {
+        grid-template-columns: 1fr;
+    }
+    .noticecraft-settings {
+        grid-template-columns: 1fr;
+    }
+    .noticecraft-settings-nav {
+        flex-direction: row;
+        overflow: auto;
+    }
+    .noticecraft-panel-heading,.noticecraft-toolbar {
+        flex-wrap: wrap;
+    }
+    .noticecraft-stats {
+        grid-template-columns: 1fr;
+    }
+    .noticecraft-links {
+        gap: 8px;
+    }
+}
+/* Build 2: realistic scrollable website simulator */
+.noticecraft-preview-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.noticecraft-preview-themes {
+    display: flex;
+    background: #f0eef9;
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+}
+.noticecraft-preview-themes button {
+    border: 0;
+    background: transparent;
+    color: #5a5874;
+    padding: 7px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 650;
+}
+.noticecraft-preview-themes button.active {
+    background: #fff;
+    color: #5435c3;
+    box-shadow: 0 1px 5px #2222;
+}
+.noticecraft-preview-stage {
+    padding: 22px;
+    align-items: flex-start;
+}
+.noticecraft-preview-browser {
+    max-height: 410px;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+.noticecraft-preview-site {
+    display: block;
+    min-height: 550px;
+    overflow: visible;
+    background: #fff;
+    color: #202335;
+}
+.noticecraft-preview-site #noticecraft-live-preview {
+    position: relative;
+    inset: auto;
+    display: block;
+    z-index: 2;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-notice {
+    width: 100%;
+    max-width: none;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating {
+    position: absolute!important;
+    width: min(340px,90%)!important;
+    max-width: calc(100% - 24px);
+    z-index: 5!important;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-bottom-right {
+    right: 12px!important;
+    left: auto!important;
+    top: 190px!important;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-bottom-left {
+    left: 12px!important;
+    right: auto!important;
+    top: 190px!important;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-top-right {
+    right: 12px!important;
+    left: auto!important;
+    top: 12px!important;
+}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-top-left {
+    left: 12px!important;
+    right: auto!important;
+    top: 12px!important;
+}
+.noticecraft-sim-header {
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 5%;
+    border-bottom: 1px solid #e9eaf1;
+    background: #fff;
+}
+.noticecraft-sim-header strong {
+    font-size: 19px;
+    letter-spacing: -1px;
+}
+.noticecraft-sim-header strong span {
+    color: #7653d9;
+}
+.noticecraft-sim-header nav {
+    font-size: 12px;
+    color: #6b6d7a;
+}
+.noticecraft-sim-bag {
+    font-size: 22px;
+}
+.noticecraft-sim-hero {
+    padding: 38px 7%;
+    background: #f6f4f0;
+    display: flex;
+    align-items: center;
+    gap: 8%;
+    min-height: 225px;
+}
+.noticecraft-sim-hero>div:first-child {
+    flex: 1;
+}
+.noticecraft-sim-hero small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+    color: #8c7d6b;
+}
+.noticecraft-sim-hero h3 {
+    font-size: clamp(19px,3vw,32px);
+    line-height: 1.15;
+    margin: 12px 0;
+    color: inherit;
+}
+.noticecraft-sim-hero p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #666976;
+}
+.noticecraft-sim-shop {
+    display: inline-block;
+    margin-top: 10px;
+    background: #252237;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+}
+.noticecraft-sim-visual {
+    width: 35%;
+    height: 155px;
+    background: linear-gradient(135deg,#e5d4be,#c6a77d);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+}
+.noticecraft-sim-visual span {
+    font-size: 23px;
+    line-height: 1.2;
+    letter-spacing: 3px;
+    text-align: center;
+    color: #fff;
+    font-weight: 800;
+}
+.noticecraft-sim-content {
+    padding: 25px 7%;
+}
+.noticecraft-sim-content strong {
+    font-size: 17px;
+}
+.noticecraft-sim-cards {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+    margin-top: 14px;
+}
+.noticecraft-sim-cards span {
+    height: 80px;
+    background: #ede8e1;
+    border-radius: 7px;
+}
+.noticecraft-sim-cards span:nth-child(2) {
+    background: #e8e4ef;
+}
+.noticecraft-sim-cards span:nth-child(3) {
+    background: #dce6e3;
+}
+.noticecraft-sim-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 18px 7%;
+    background: #252237;
+    color: #fff;
+    font-size: 11px;
+}
+.noticecraft-preview-browser.noticecraft-dark .noticecraft-preview-site {
+    background: #171924;
+    color: #f4f4f9;
+}
+.noticecraft-preview-browser.noticecraft-dark .noticecraft-sim-header {
+    background: #202231;
+    color: #f4f4f9;
+    border-color: #34364a;
+}
+.noticecraft-preview-browser.noticecraft-dark .noticecraft-sim-header nav {
+    color: #b7b6ca;
+}
+.noticecraft-preview-browser.noticecraft-dark .noticecraft-sim-hero {
+    background: #292b3b;
+}
+.noticecraft-preview-browser.noticecraft-dark .noticecraft-sim-hero p {
+    color: #c4c3d1;
+}
+.noticecraft-preview-browser.noticecraft-dark .noticecraft-sim-content {
+    background: #171924;
+}
+.noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-header {
+    padding: 0 12px;
+}
+.noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-header nav {
+    display: none;
+}
+.noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-hero {
+    padding: 25px 15px;
+    gap: 12px;
+}
+.noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-visual {
+    width: 35%;
+    height: 110px;
+}
+.noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-visual span {
+    font-size: 13px;
+}
+.noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-hero h3 {
+    font-size: 19px;
+}
+.noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-hero p {
+    font-size: 10px;
+}

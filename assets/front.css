@@ -1,0 +1,282 @@
+/* NoticeCraft editable stylesheet. */
+
+.noticecraft-notice {
+    --noticecraft-bg: #4935b9;
+    --noticecraft-text: #fff;
+    --noticecraft-accent: #f6c85f;
+    box-sizing: border-box;
+    background: var(--noticecraft-bg);
+    color: var(--noticecraft-text);
+    font-size: var(--noticecraft-size,15px);
+    font-family: inherit;
+    line-height: 1.4;
+    overflow: hidden;
+    z-index: 99990;
+}
+.noticecraft-notice * {
+    box-sizing: border-box;
+}
+.noticecraft-notice a {
+    color: inherit;
+    text-decoration: none;
+}
+.noticecraft-bar,.noticecraft-ticker {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    clear: both;
+}
+.noticecraft-bar.noticecraft-pos-top,.noticecraft-ticker.noticecraft-pos-top,.noticecraft-bar.noticecraft-pos-bottom,.noticecraft-ticker.noticecraft-pos-bottom {
+    top: auto;
+    bottom: auto;
+}
+.noticecraft-bar .noticecraft-inner,.noticecraft-ticker .noticecraft-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: var(--noticecraft-padding,14px) 38px;
+    max-width: 1500px;
+    margin: auto;
+    min-height: 45px;
+}
+.noticecraft-message {
+    min-width: 0;
+}
+.noticecraft-label {
+    font-size: .76em;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.noticecraft-button {
+    background: var(--noticecraft-accent);
+    color: var(--noticecraft-bg)!important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 17px;
+    border-radius: var(--noticecraft-radius,10px);
+    font-weight: 750;
+    white-space: nowrap;
+}
+.noticecraft-close {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: .75;
+    line-height: 1;
+    padding: 5px;
+}
+.noticecraft-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+.noticecraft-floating {
+    position: fixed;
+    width: min(var(--noticecraft-width,340px),calc(100vw - 32px));
+    border-radius: var(--noticecraft-radius,12px);
+    box-shadow: 0 15px 45px #0003;
+}
+.noticecraft-floating.noticecraft-pos-bottom-right {
+    right: 20px;
+    bottom: 20px;
+}
+.noticecraft-floating.noticecraft-pos-bottom-left {
+    left: 20px;
+    bottom: 20px;
+}
+.noticecraft-floating.noticecraft-pos-top-right {
+    right: 20px;
+    top: 20px;
+}
+.noticecraft-floating.noticecraft-pos-top-left {
+    left: 20px;
+    top: 20px;
+}
+.noticecraft-floating .noticecraft-inner {
+    padding: var(--noticecraft-padding,14px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+.noticecraft-floating .noticecraft-close {
+    top: 13px;
+    transform: none;
+}
+.noticecraft-floating .noticecraft-label {
+    margin-right: 25px;
+}
+.noticecraft-floating .noticecraft-button {
+    width: 100%;
+}
+.noticecraft-ticker .noticecraft-inner {
+    max-width: none;
+    justify-content: flex-start;
+}
+.noticecraft-ticker .noticecraft-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+.noticecraft-ticker .noticecraft-track {
+    display: flex;
+    gap: 50px;
+    width: max-content;
+    align-items: center;
+    animation: noticecraft-marquee var(--noticecraft-speed,22s) linear infinite;
+}
+.noticecraft-ticker .noticecraft-track span {
+    white-space: nowrap;
+}
+.noticecraft-ticker .noticecraft-track .noticecraft-dot {
+    opacity: .6;
+}
+.noticecraft-ticker .noticecraft-fader {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: noticecraft-fade .6s ease;
+}
+.noticecraft-notice.noticecraft-layout-1 .noticecraft-inner {
+    justify-content: space-between;
+}
+.noticecraft-notice.noticecraft-layout-2 .noticecraft-label {
+    background: var(--noticecraft-accent);
+    color: var(--noticecraft-bg);
+    padding: 7px 12px;
+    border-radius: 5px;
+}
+.noticecraft-notice.noticecraft-layout-3 .noticecraft-button {
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit!important;
+}
+.noticecraft-notice.noticecraft-layout-4 .noticecraft-button {
+    border-radius: 50px;
+}
+.noticecraft-notice.noticecraft-layout-5 .noticecraft-label {
+    border-left: 3px solid var(--noticecraft-accent);
+    padding-left: 10px;
+}
+.noticecraft-notice.noticecraft-shape-1 .noticecraft-button {
+    border-radius: 0;
+}
+.noticecraft-notice.noticecraft-shape-2 .noticecraft-button {
+    border-radius: 50px;
+}
+.noticecraft-notice.noticecraft-shape-3 .noticecraft-button {
+    transform: skew(-8deg);
+}
+.noticecraft-notice.noticecraft-font-1 {
+    font-family: Georgia,serif;
+}
+.noticecraft-notice.noticecraft-font-2 {
+    font-family: Arial,sans-serif;
+    font-weight: 600;
+}
+.noticecraft-notice.noticecraft-pattern {
+    background-image: repeating-linear-gradient(120deg,transparent,transparent 32px,#ffffff0d 32px,#ffffff0d 64px);
+}
+.noticecraft-notice.noticecraft-bordered {
+    border: 2px solid var(--noticecraft-accent);
+}
+.noticecraft-notice.noticecraft-shadow {
+    box-shadow: 0 8px 25px #0003;
+}
+.noticecraft-notice.noticecraft-device-desktop {
+    display: none;
+}
+@media(min-width:769px) {
+    .noticecraft-notice.noticecraft-device-desktop {
+        display: block;
+    }
+    .noticecraft-notice.noticecraft-device-mobile {
+        display: none;
+    }
+}
+@media(max-width:768px) {
+    .noticecraft-bar .noticecraft-inner,.noticecraft-ticker .noticecraft-inner {
+        gap: 8px;
+        padding: 10px 30px 10px 10px;
+        font-size: .85em;
+    }
+    .noticecraft-bar .noticecraft-label {
+        display: none;
+    }
+    .noticecraft-bar .noticecraft-button {
+        padding: 7px 9px;
+    }
+    .noticecraft-floating {
+        max-width: calc(100vw - 24px);
+    }
+}
+@keyframes noticecraft-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+@keyframes noticecraft-fade {
+    from {
+        opacity: .1;
+    }
+    to {
+        opacity: 1;
+    }
+}
+/* In-flow bars never overlay the theme header or footer. */
+body > .noticecraft-bar,body > .noticecraft-ticker {
+    margin: 0;
+    max-width: none;
+}
+/* WordPress repository release: flow-based bars/tickers and safe narrow-screen layouts. */
+.noticecraft-bar,.noticecraft-ticker {
+    position: relative!important;
+    inset: auto!important;
+    z-index: 1;
+}
+.noticecraft-notice.noticecraft-device-mobile {
+    display: none;
+}
+@media(max-width:768px) {
+    .noticecraft-notice.noticecraft-device-mobile {
+        display: block;
+    }
+    .noticecraft-bar .noticecraft-inner,.noticecraft-ticker .noticecraft-inner {
+        flex-wrap: wrap;
+        overflow: hidden;
+    }
+    .noticecraft-ticker .noticecraft-viewport {
+        flex-basis: 60%;
+    }
+    .noticecraft-bar .noticecraft-message {
+        overflow-wrap: anywhere;
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .noticecraft-ticker .noticecraft-track {
+        animation: none!important;
+    }
+    .noticecraft-ticker .noticecraft-fader {
+        animation: none!important;
+    }
+}
