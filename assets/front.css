@@ -280,3 +280,36 @@ body > .noticecraft-bar,body > .noticecraft-ticker {
         animation: none!important;
     }
 }
+
+/* Optional sticky positioning and configurable floating offsets. */
+/* The stack is sticky, not its children: the in-flow notice rules remain intact. */
+body > .noticecraft-sticky-stack {
+    position: sticky;
+    width: 100%;
+    z-index: 9999;
+    margin: 0;
+    clear: both;
+}
+body > .noticecraft-stack-top { top: 0; }
+body > .noticecraft-stack-bottom { bottom: 0; }
+body.admin-bar > .noticecraft-stack-top { top: 32px; }
+@media(max-width:782px) {
+    body.admin-bar > .noticecraft-stack-top { top: 46px; }
+}
+/* On small screens the WordPress toolbar scrolls away. */
+@media(max-width:600px) {
+    body.admin-bar > .noticecraft-stack-top { top: 0; }
+}
+.noticecraft-floating.noticecraft-pos-bottom-right,.noticecraft-floating.noticecraft-pos-top-right {right:var(--noticecraft-x,20px);}
+.noticecraft-floating.noticecraft-pos-bottom-left,.noticecraft-floating.noticecraft-pos-top-left {left:var(--noticecraft-x,20px);}
+.noticecraft-floating.noticecraft-pos-top-right,.noticecraft-floating.noticecraft-pos-top-left {top:var(--noticecraft-y,20px);}
+.noticecraft-floating.noticecraft-pos-bottom-right,.noticecraft-floating.noticecraft-pos-bottom-left {bottom:var(--noticecraft-y,20px);}
+.noticecraft-floating {max-width:calc(100% - var(--noticecraft-x,20px) - 8px);}
+
+/* Seamless groups: spacing is part of each measured repeat, not the outer track. */
+.noticecraft-ticker .noticecraft-track { gap: 0; animation: none; }
+.noticecraft-ticker .noticecraft-ticker-group { display: flex; flex: 0 0 auto; align-items: center; gap: 50px; padding-right: 50px; width: max-content; }
+.noticecraft-ticker .noticecraft-track-ready { animation: noticecraft-seamless var(--noticecraft-loop-duration,22s) linear infinite; }
+@keyframes noticecraft-seamless { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--noticecraft-distance,0px))); } }
+.noticecraft-ticker .noticecraft-fader { width: 100%; }
+@media (prefers-reduced-motion: reduce) { .noticecraft-ticker .noticecraft-track-ready { animation: none!important; } }

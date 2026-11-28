@@ -4,11 +4,11 @@ Tags: announcement bar, notification bar, news ticker, scrolling bar, floating b
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create announcement bars, scrolling news tickers and floating notices with 90 free templates, live previews and scheduling.
+Create sticky announcement bars, news tickers and floating notices with 90 free templates, live previews, page targeting and scheduling.
 
 == Description ==
 
@@ -22,15 +22,15 @@ Choose from 90 free template variations, customize your design in a live preview
 
 **Announcement Bar**
 
-Display promotional messages, shipping announcements, business updates, seasonal offers or important reminders at the top or bottom of your website. Add an optional label, image and call-to-action button.
+Display promotional messages, shipping announcements, business updates, seasonal offers or important reminders at the top or bottom of your website. Add an optional label, image and call-to-action button. Enable sticky positioning to keep your announcement visible as visitors scroll.
 
 **Scrolling Ticker**
 
-Create a scrolling text marquee or news ticker for headlines, announcements, offers and updates. Enter multiple messages on separate lines, adjust the animation speed and choose continuous scrolling or rotating messages.
+Create a scrolling text marquee or news ticker for headlines, announcements, offers and updates. Enter multiple messages on separate lines, adjust the animation speed and choose continuous scrolling or rotating messages. Enjoy improved seamless scrolling and choose left, center or right alignment for rotating messages. Sticky ticker positioning is also available.
 
 **Floating Notice**
 
-Display a compact notice card in a corner of your website. Use it for special offers, event reminders, service announcements or links to important pages. Customize the card width, placement and appearance.
+Display a compact notice card in a corner of your website. Use it for special offers, event reminders, service announcements or links to important pages. Customize the card width, placement and appearance, including horizontal and vertical offsets from the selected corner.
 
 = 90 free template variations =
 
@@ -52,19 +52,36 @@ Display a compact notice card in a corner of your website. Use it for special of
 * Select a logo or image using the WordPress media library.
 * Show or hide optional labels and buttons.
 * Adjust ticker speed and floating notice width.
+* Align rotating ticker messages to the left, center or right.
+* Use modern toggle switches and logically grouped editor settings.
 
 = Display and scheduling controls =
 
 * Position announcement bars and tickers at the top or bottom of the website.
-* Choose from four corner positions for floating notices.
+* Enable sticky top or bottom announcement bars and scrolling tickers.
+* Choose from four corner positions for floating notices, with horizontal and vertical offsets.
+* Set display priority when multiple notices are active.
 * Display notices on all devices, desktop only or mobile only.
 * Set optional start and end dates for time-limited announcements.
-* Allow visitors to dismiss notices.
+* View the current website time and WordPress timezone in the scheduling section.
+* Validate start and end dates to avoid invalid schedules.
+* Allow visitors to dismiss notices and configure how long dismissal is remembered.
 * Activate or deactivate individual notices.
+
+= Page and post targeting =
+
+* Display notices across the entire website or on the homepage only.
+* Include specific pages and posts using searchable checkbox lists.
+* Exclude specific pages and posts, with exclusions taking priority.
+* Filter available content by pages or posts and use selection and clear controls.
+
+= Shortcode support =
+
+Insert an existing notice into your content using the shortcode [noticecraft id="123"]. Replace 123 with the ID of your notice. Use a WordPress Shortcode block or a compatible page builder shortcode widget.
 
 = Manage your notices =
 
-Create, edit and delete notices from a dedicated dashboard. View total notices, active notices and available template configurations in one place.
+Create, edit and delete notices from a dedicated dashboard. View total notices, active notices and available template configurations in one place. Duplicate existing notices, search by name and filter by notice type or status. Identify scheduled and expired notices from the dashboard. Use General Settings to globally disable or enable notice display without deleting your designs.
 
 = Lightweight frontend =
 
@@ -112,27 +129,58 @@ Yes. Each notice is saved separately and can be activated or deactivated individ
 Choose Scrolling Ticker and enter one message per line in the message field.
 
 = Can I schedule an announcement? =
-Yes. Optional start and end dates are available in Behavior & display.
+Yes. Optional start and end dates are available in the Scheduling section. Schedules follow the WordPress website timezone, which is displayed alongside the website clock. Refresh the frontend to check scheduled changes.
 
 = Can I display a notice only on mobile devices? =
 Yes. Choose Mobile only in the device visibility settings. Desktop only and All devices are also available.
 
 = Can visitors close a notice? =
-Yes. Enable the dismissible option for that notice.
+Yes. Enable the dismissible option for that notice and choose how long the dismissal is remembered.
 
 = Can I use NoticeCraft on an online store? =
 Yes, you can create manual promotional notices for your store. Automatic cart-based offers and dynamic coupon integrations are not included in this release.
 
 = Does NoticeCraft require a page builder? =
-No. Notices are managed from the WordPress dashboard and displayed automatically on the frontend.
+No. Notices are managed from the WordPress dashboard and displayed automatically on the frontend or inserted using a shortcode.
 
 = Does NoticeCraft require an external service? =
 No external service is required for the built-in notice functionality. The frontend retrieves notice data from your own WordPress REST API.
 
 = Why is my notice not appearing? =
-Check that the notice is active, its schedule and device settings allow it to display, and it has not been dismissed in your current browser session. Also check that your site's REST API is accessible and that caching or optimization tools are not blocking the frontend script.
+Check that the notice is active, its schedule, page targeting and device settings allow it to display, global notice display is enabled, and its configured dismissal period has not kept it hidden. Also check that your site's REST API is accessible and that caching or optimization tools are not blocking the frontend script.
+
+= Can I make an announcement bar or ticker sticky? =
+Yes. Enable the sticky option in the display settings to keep a top or bottom bar or ticker visible while scrolling.
+
+= Can I show notices on specific pages or posts? =
+Yes. Use the page targeting settings to select your homepage, include specific content or exclude pages and posts. Exclusions take priority.
+
+= Can I change the alignment of rotating ticker messages? =
+Yes. Choose left, center or right alignment for rotating messages, including fade transitions. Continuous scrolling uses its own animated layout.
+
+= Can I duplicate a notice? =
+Yes. Use the duplicate action in the notice dashboard to create a separate copy of an existing notice.
+
+= How do I insert a notice using a shortcode? =
+Use [noticecraft id="123"], replacing 123 with the ID of your notice.
+
+= Which timezone is used for scheduling? =
+NoticeCraft uses the WordPress website timezone. Check the website clock and timezone in the Scheduling section or change the timezone in WordPress Settings > General.
+
+= Can I temporarily disable all notices? =
+Yes. Use the global display setting in NoticeCraft General Settings without deleting your saved notices.
 
 == Changelog ==
+
+= 1.0.2 =
+* Added sticky positioning, page and post targeting, exclusions and homepage targeting.
+* Added notice duplication, shortcode placement, floating offsets, dismissal duration and display priority.
+* Added dashboard search and filters and a global disable setting.
+* Updated editor controls and asset versions.
+* Corrected sticky bar and ticker positioning and stacked notices at each edge.
+* Improved seamless ticker repetition and added rotating message alignment.
+* Added toggle switches, searchable page targeting checkboxes and grouped editor settings.
+* Added a website clock, timezone indicator, schedule validation and scheduled/expired dashboard statuses.
 
 = 1.0.1 =
 * Initial public release with three notice types and 90 template configurations.

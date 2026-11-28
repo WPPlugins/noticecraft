@@ -792,3 +792,55 @@
 .noticecraft-preview-browser.noticecraft-mobile .noticecraft-sim-hero p {
     font-size: 10px;
 }
+
+.noticecraft-wrap [hidden]{display:none!important;}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating {width:min(var(--noticecraft-width,340px),90%)!important;}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-bottom-right,.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-top-right {right:var(--noticecraft-x,20px)!important;}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-bottom-left,.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-top-left {left:var(--noticecraft-x,20px)!important;}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-top-right,.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-top-left {top:var(--noticecraft-y,20px)!important;}
+.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-bottom-right,.noticecraft-preview-site #noticecraft-live-preview .noticecraft-floating.noticecraft-pos-bottom-left {top:calc(210px - var(--noticecraft-y,20px))!important;}
+
+.noticecraft-preview-site {position:relative;}
+.noticecraft-preview-site > .noticecraft-floating {position:absolute!important;z-index:5!important;width:min(var(--noticecraft-width,340px),90%)!important;}
+
+/* Simulate sticky edges within the scrollable website preview, not the admin page. */
+.noticecraft-preview-site #noticecraft-live-preview.noticecraft-preview-sticky-top {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+}
+.noticecraft-preview-site > .noticecraft-preview-sticky-bottom {
+    position: sticky !important;
+    inset: auto !important;
+    bottom: 0 !important;
+    z-index: 6;
+}
+
+/* Accessible native checkboxes styled as on/off switches. */
+.noticecraft-wrap input.noticecraft-switch[type=checkbox] {
+    appearance: none; -webkit-appearance: none; position: relative;
+    width: 46px; height: 26px; min-width: 46px; border: 0;
+    border-radius: 20px; background: #a5a8b6; box-shadow: none;
+    margin: 0; vertical-align: middle; cursor: pointer;
+    transition: background .15s ease;
+}
+.noticecraft-wrap input.noticecraft-switch[type=checkbox]:checked { background: #7047eb; }
+.noticecraft-wrap input.noticecraft-switch[type=checkbox]::before {
+    content: ''; display: block; position: absolute; width: 20px; height: 20px;
+    left: 3px; top: 3px; border-radius: 50%; background: white; margin: 0;
+    transition: transform .15s ease;
+}
+.noticecraft-wrap input.noticecraft-switch[type=checkbox]:checked::before { transform: translateX(20px); }
+.noticecraft-wrap input.noticecraft-switch[type=checkbox]:focus-visible { outline: 2px solid #7047eb; outline-offset: 3px; }
+.noticecraft-post-picker { border: 1px solid #d9ddec; border-radius: 10px; padding: 12px; background: #fff; }
+.noticecraft-picker-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.noticecraft-picker-tools .noticecraft-post-filter { width: auto; min-height: 30px; }
+.noticecraft-picker-count { color: #686780; font-size: 12px; margin-right: auto; }
+.noticecraft-post-list { max-height: 240px; overflow: auto; border-top: 1px solid #ececf3; }
+.noticecraft-field .noticecraft-post-row { display: flex; align-items: center; gap: 9px; padding: 10px 3px; border-bottom: 1px solid #ececf3; font-weight: 500; cursor: pointer; }
+.noticecraft-post-row input[type=checkbox] { margin: 0; align-self: center; }
+.noticecraft-post-row span { flex: 1; overflow-wrap: anywhere; }
+.noticecraft-post-row small { text-transform: capitalize; }
+
+.noticecraft-schedule-clock { background: #f5f2ff; border: 1px solid #e0d8fa; border-radius: 10px; padding: 14px; margin: 0 0 18px; color: #37305a; }
+.noticecraft-schedule-clock p { margin: 6px 0 0; }

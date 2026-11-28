@@ -12,16 +12,23 @@
     function options() {
         const o = {};
         form.querySelectorAll("[name^=\"noticecraft_options[\"]").forEach(e => {
-            const k = e.name.slice("noticecraft_options[".length, -1);
-            o[k] = e.type === "checkbox" ? (e.checked ? 1 : 0) : e.value;
+            const k = e.name.slice("noticecraft_options[".length).split("]")[0];
+            if (e.name.endsWith("[]")) {
+                if (!(k in o)) o[k] = "";
+                if (e.checked) o[k] += (o[k] ? "," : "") + e.value;
+                return;
+            }
+            o[k] = e.multiple ? Array.from(e.selectedOptions).map(x=>x.value).join(",") : e.type === "checkbox" ? (e.checked ? 1 : 0) : e.value;
         });
         return o;
     }
     function setValues(data) {
         form.querySelectorAll("[name^=\"noticecraft_options[\"]").forEach(e => {
-            const k = e.name.slice("noticecraft_options[".length, -1);
+            const k = e.name.slice("noticecraft_options[".length).split("]")[0];
             if (Object.prototype.hasOwnProperty.call(data, k)) {
-                if (e.type === "checkbox")
+                if (e.name.endsWith("[]")) e.checked = String(data[k]).split(",").includes(e.value);
+                else if (e.multiple) Array.from(e.options).forEach(x=>x.selected=String(data[k]).split(",").includes(x.value));
+                else if (e.type === "checkbox")
                     e.checked = !!Number(data[k]);
                 else
                     e.value = data[k];
@@ -31,26 +38,47 @@
     function template() {
         return (templates[type] || []).find(t => t.id === chosen) || templates[type][0];
     }
+    function syncConditionalFields() {
+        form.querySelectorAll("[data-noticecraft-only]").forEach(e => {
+            e.hidden = !e.dataset.noticecraftOnly.split(",").includes(type);
+        });
+        $("noticecraft-message_align").closest(".noticecraft-field").hidden = type !== "ticker" || $("noticecraft-animation").value !== "fade";
+        $("noticecraft-include_ids").closest(".noticecraft-field").hidden = $("noticecraft-target").value !== "selected";
+        $("noticecraft-dismiss_duration").closest(".noticecraft-field").hidden = !$("noticecraft-dismissible").checked;
+        if (type !== "ticker" && activePanel === "animation") form.querySelector('[data-panel="behavior"]').click();
+        form.querySelectorAll(".noticecraft-post-picker").forEach(picker => {
+            picker.querySelector(".noticecraft-picker-count").textContent = picker.querySelectorAll('input[type="checkbox"]:checked').length + " selected";
+        });
+    }
     function renderPreview() {
+        syncConditionalFields();
         const target = $("noticecraft-live-preview");
         target.replaceChildren();
+        target.classList.remove("noticecraft-preview-sticky-top");
         $("noticecraft-preview-site").querySelectorAll(":scope > .noticecraft-notice").forEach(n => n.remove());
         const t = template();
         if (!t)
             return;
         const opts = options();
+        opts.noticecraft_live_preview = true;
         const item = { type, template: t, options: opts };
         const notice = window.NOTICECRAFT_RENDER(item, true);
         if (type === "floating") {
             notice.style.position = "absolute";
+            notice.style.removeProperty("top"); notice.style.removeProperty("bottom"); notice.style.removeProperty("left"); notice.style.removeProperty("right");
+            notice.style.setProperty("--noticecraft-width", Math.max(220, Math.min(520, Number(opts.width) || 340)) + "px");
             notice.style.width = "min(" + Math.max(220, Math.min(520, Number(opts.width) || 340)) + "px,90%)";
         }
-        if (type !== "floating" && opts.position === "bottom") {
+        if (type === "floating") { $("noticecraft-preview-site").append(notice); }
+        else if (type !== "floating" && opts.position === "bottom") {
             const site = $("noticecraft-preview-site");
+            if (Number(opts.sticky)) notice.classList.add("noticecraft-preview-sticky-bottom");
             site.append(notice);
         }
-        else
+        else {
+            if (Number(opts.sticky)) target.classList.add("noticecraft-preview-sticky-top");
             target.append(notice);
+        }
     }
     function gallery() {
         const grid = $("noticecraft-template-grid");
@@ -149,6 +177,25 @@
         });
         frame.open();
     });
+    // Search and bulk selection do not discard hidden or previously selected entries.
+    form.querySelectorAll(".noticecraft-post-picker").forEach(picker => {
+        const search = picker.querySelector(".noticecraft-post-search");
+        const filter = picker.querySelector(".noticecraft-post-filter");
+        const rows = Array.from(picker.querySelectorAll(".noticecraft-post-row"));
+        function filterRows() {
+            rows.forEach(row => row.hidden = !row.textContent.toLowerCase().includes(search.value.toLowerCase()) || (filter.value !== "all" && row.dataset.postType !== filter.value));
+        }
+        search.addEventListener("input", filterRows);
+        filter.addEventListener("change", filterRows);
+        picker.querySelector(".noticecraft-select-all").addEventListener("click", () => {
+            rows.filter(row => !row.hidden).forEach(row => row.querySelector("input").checked = true);
+            syncConditionalFields();
+        });
+        picker.querySelector(".noticecraft-clear-all").addEventListener("click", () => {
+            rows.forEach(row => row.querySelector("input").checked = false);
+            syncConditionalFields();
+        });
+    });
     const original = template();
     if (original) {
         const opts = options();
@@ -171,18 +218,45 @@
         renderPreview();
     }
 })();
-(function () {
-    function sync() {
-        var t = document.getElementById("noticecraft-type");
-        if (!t)
-            return;
-        document.querySelectorAll("[data-noticecraft-only]").forEach(function (el) {
-            el.hidden = el.getAttribute("data-noticecraft-only") !== t.value;
-        });
+// Filter the existing dashboard rows without changing saved data.
+(function(){
+    const search=document.getElementById('noticecraft-list-search');
+    if(!search)return;
+    const type=document.getElementById('noticecraft-list-type'), status=document.getElementById('noticecraft-list-status');
+    function filter(){document.querySelectorAll('.noticecraft-table-wrap tbody tr').forEach(row=>{const c=row.cells;if(c.length!==4)return;row.hidden=!c[0].textContent.toLowerCase().includes(search.value.toLowerCase())||(type.value!==''&&c[1].textContent.trim()!==type.value)||(status.value!==''&&c[2].textContent.trim()!==status.value);});}
+    search.addEventListener('input',filter);type.addEventListener('change',filter);status.addEventListener('change',filter);
+})();
+
+// Advance from the server-provided instant using elapsed time, not the PC clock.
+(() => {
+    const box = document.querySelector('.noticecraft-schedule-clock');
+    if (!box) return;
+    const clock = document.getElementById('noticecraft-site-clock');
+    const start = document.getElementById('noticecraft-start');
+    const end = document.getElementById('noticecraft-end');
+    const initial = Number(box.dataset.siteTime) * 1000;
+    const elapsedStart = performance.now();
+    let formatter;
+    try { formatter = new Intl.DateTimeFormat('en-GB', { timeZone: box.dataset.siteZone, dateStyle: 'medium', timeStyle: 'medium' }); } catch (error) { /* Fixed UTC offsets use the fallback. */ }
+    function tick() {
+        const now = initial + performance.now() - elapsedStart;
+        clock.textContent = formatter ? formatter.format(new Date(now)) : new Date(now + Number(box.dataset.siteOffset) * 1000).toISOString().slice(0, 19).replace('T', ' ');
     }
-    document.addEventListener("click", function (e) {
-        if (e.target.closest(".noticecraft-type-tab"))
-            window.requestAnimationFrame(sync);
+    function validate() {
+        end.setCustomValidity(start.value && end.value && end.value < start.value ? 'End date must not be earlier than start date.' : '');
+    }
+    start.addEventListener('input', validate);
+    end.addEventListener('input', validate);
+    const form = document.getElementById('noticecraft-editor');
+    form.addEventListener('submit', event => {
+        validate();
+        if (!end.validity.valid) {
+            event.preventDefault();
+            const tab = form.querySelector('[data-settings-tab="schedule"]');
+            if (tab) tab.click();
+            alert(end.validationMessage);
+        }
     });
-    document.addEventListener("DOMContentLoaded", sync);
+    tick();
+    setInterval(tick, 1000);
 })();
