@@ -1,4 +1,4 @@
-=== NoticeCraft – Announcement Bar, News Ticker , Sticky Bar & Floating Notices ===
+=== NoticeCraft – Announcement Bar, News Ticker & Floating Notices ===
 Contributors: cresario
 Tags: announcement bar, notification bar, news ticker, sticky bar, floating bar
 Requires at least: 6.2
