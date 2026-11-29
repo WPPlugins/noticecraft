@@ -2,7 +2,7 @@
 /**
  * Plugin Name: NoticeCraft
  * Description: Create announcement bars, scrolling tickers, and floating notices with live templates.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author: Cresario
@@ -10,8 +10,9 @@
  * Text Domain: noticecraft
  */
 if (!defined('ABSPATH')) { exit; }
-define('NOTICECRAFT_VERSION','1.0.2');
-define('NOTICECRAFT_ASSET_VERSION','1.0.2.3');
+define('NOTICECRAFT_VERSION','1.0.3');
+define('NOTICECRAFT_ASSET_VERSION','1.0.3.11');
+define('NOTICECRAFT_TEST_BUILD', false); // Production review reminder timing.
 define('NOTICECRAFT_PATH',plugin_dir_path(__FILE__));
 define('NOTICECRAFT_URL',plugin_dir_url(__FILE__));
 require_once NOTICECRAFT_PATH.'includes/class-templates.php';
@@ -46,3 +47,11 @@ function noticecraft_migrate_legacy_notices() {
     }
 }
 add_action('admin_init', 'noticecraft_migrate_legacy_notices');
+
+require_once NOTICECRAFT_PATH.'includes/class-lifecycle.php';
+register_activation_hook(__FILE__, array('NOTICECRAFT_Lifecycle', 'activate'));
+register_deactivation_hook(__FILE__, array('NOTICECRAFT_Lifecycle', 'deactivate'));
+new NOTICECRAFT_Lifecycle();
+
+require_once NOTICECRAFT_PATH.'includes/class-integrations.php';
+new NOTICECRAFT_Integrations();

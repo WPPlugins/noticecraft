@@ -1,18 +1,18 @@
-=== NoticeCraft – Announcement Bar, News Ticker & Floating Notices ===
+=== NoticeCraft – Announcement Bar, News Ticker , Sticky Bar & Floating Notices ===
 Contributors: cresario
-Tags: announcement bar, notification bar, news ticker, scrolling bar, floating bar
+Tags: announcement bar, notification bar, news ticker, sticky bar, floating bar
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create sticky announcement bars, news tickers and floating notices with 90 free templates, live previews, page targeting and scheduling.
+Create sticky announcement bars, news tickers and floating notices with 90 free templates, Elementor, Gutenberg and scheduling.
 
 == Description ==
 
-Make important messages stand out with NoticeCraft, a visual announcement and notification bar plugin for WordPress. Create promotional banners, scrolling news tickers and floating notices without writing code.
+Make important messages stand out with NoticeCraft, a visual announcement bar and notification bar plugin for WordPress. Create a sticky notification bar, promotional banner, scrolling news ticker or floating notification without writing code.
 
 Whether you run an online store, business website, blog or news site, NoticeCraft helps you communicate offers, updates, events and important information to your visitors.
 
@@ -22,11 +22,11 @@ Choose from 90 free template variations, customize your design in a live preview
 
 **Announcement Bar**
 
-Display promotional messages, shipping announcements, business updates, seasonal offers or important reminders at the top or bottom of your website. Add an optional label, image and call-to-action button. Enable sticky positioning to keep your announcement visible as visitors scroll.
+Display promotional messages, shipping announcements, business updates, seasonal offers or important reminders at the top or bottom of your website. Add an optional label, image and call-to-action button. Enable sticky positioning to keep your announcement visible as visitors scroll. Use it as a header notification bar above your site content, a footer notification bar, a sales announcement bar or a manual free shipping bar.
 
 **Scrolling Ticker**
 
-Create a scrolling text marquee or news ticker for headlines, announcements, offers and updates. Enter multiple messages on separate lines, adjust the animation speed and choose continuous scrolling or rotating messages. Enjoy improved seamless scrolling and choose left, center or right alignment for rotating messages. Sticky ticker positioning is also available.
+Create a scrolling text marquee or breaking news ticker for headlines, announcements, offers and updates. Add individual ticker messages with optional links, reorder them with drag-and-drop or move buttons, adjust the animation speed and choose continuous scrolling or rotating messages. Enjoy improved seamless scrolling and choose left, center or right alignment for rotating messages. Sticky ticker positioning is also available. Choose from 10 visual separator designs or disable separators, and pause scrolling on hover or keyboard focus.
 
 **Floating Notice**
 
@@ -46,7 +46,9 @@ Display a compact notice card in a corner of your website. Use it for special of
 * Preview your notice in a simulated website layout.
 * Switch between desktop, tablet and mobile preview sizes.
 * Preview against light and dark website backgrounds.
-* Customize background, text and accent colors.
+* Customize background, text and accent colors using native WordPress color pickers.
+* Choose from 10 built-in SVG icons using a visual picker, or select None.
+* Adjust message font weight and button corner styling.
 * Adjust font size, inner padding and corner radius.
 * Add custom messages, labels, button text and destination URLs.
 * Select a logo or image using the WordPress media library.
@@ -75,13 +77,29 @@ Display a compact notice card in a corner of your website. Use it for special of
 * Exclude specific pages and posts, with exclusions taking priority.
 * Filter available content by pages or posts and use selection and clear controls.
 
-= Shortcode support =
+= Elementor, Gutenberg and shortcode integrations =
 
-Insert an existing notice into your content using the shortcode [noticecraft id="123"]. Replace 123 with the ID of your notice. Use a WordPress Shortcode block or a compatible page builder shortcode widget.
+Insert saved notices directly into your pages and posts. Build an Elementor announcement bar or add a Gutenberg notification block using the NoticeCraft widget or block, which supports all three notice types. Set the notice to Active and choose Manual placement (Shortcode, Elementor & Gutenberg) when you want to insert it manually instead of displaying it automatically.
+
+* Elementor: Search for the NoticeCraft widget, select a saved notice and preview its design. Use the Style tab for widget-specific width, alignment, colors, typography, padding and borders.
+* Gutenberg: Add the NoticeCraft block, select a saved notice and preview its design. Adjust width and alignment from the block settings sidebar.
+* Shortcodes: Insert [noticecraft id="123"] using a WordPress Shortcode block or compatible page builder widget. Replace 123 with your notice ID.
+* Visit NoticeCraft > Integrations for availability indicators, setup instructions and copyable shortcodes.
+
+Manual placement takes priority over automatic placement for the same eligible notice on a page, preventing duplicate automatic notices. To display multiple notices, create or duplicate a notice, activate it and assign its placement. Existing scheduling and visibility rules still apply.
 
 = Manage your notices =
 
-Create, edit and delete notices from a dedicated dashboard. View total notices, active notices and available template configurations in one place. Duplicate existing notices, search by name and filter by notice type or status. Identify scheduled and expired notices from the dashboard. Use General Settings to globally disable or enable notice display without deleting your designs.
+Create, edit and delete notices from a dedicated dashboard. View total notices, active notices and available template configurations in one place. Duplicate existing notices, search by name and filter by notice type or status. Identify scheduled and expired notices from the dashboard. View placement methods and copy shortcodes directly from the dashboard.
+
+= General settings and accessibility =
+
+* Globally enable or disable frontend notices without deleting designs.
+* Optionally hide notices from administrators, on 404 pages or on search results pages.
+* Choose a default dismissal duration for newly created notices.
+* Respect reduced-motion preferences to reduce animation.
+* View and copy system information for troubleshooting.
+* Preserve saved notices and settings on deactivation. Optionally remove NoticeCraft-owned data on uninstall (disabled by default).
 
 = Lightweight frontend =
 
@@ -90,7 +108,7 @@ NoticeCraft uses vanilla JavaScript and CSS for frontend presentation, without r
 = Ideas for using NoticeCraft =
 
 * Promote sales, discounts and seasonal offers.
-* Announce free shipping or delivery information manually.
+* Create a manual free shipping bar or announce delivery information.
 * Share important business hours and service updates.
 * Display breaking news and blog announcements.
 * Promote upcoming events and registrations.
@@ -126,7 +144,7 @@ No. The visual editor provides controls for content, appearance and display beha
 Yes. Each notice is saved separately and can be activated or deactivated individually.
 
 = How do I add multiple ticker messages? =
-Choose Scrolling Ticker and enter one message per line in the message field.
+Choose Scrolling Ticker and add individual messages in the Content section. Each message can have its own optional link. Reorder messages using drag-and-drop or the move buttons.
 
 = Can I schedule an announcement? =
 Yes. Optional start and end dates are available in the Scheduling section. Schedules follow the WordPress website timezone, which is displayed alongside the website clock. Refresh the frontend to check scheduled changes.
@@ -141,7 +159,7 @@ Yes. Enable the dismissible option for that notice and choose how long the dismi
 Yes, you can create manual promotional notices for your store. Automatic cart-based offers and dynamic coupon integrations are not included in this release.
 
 = Does NoticeCraft require a page builder? =
-No. Notices are managed from the WordPress dashboard and displayed automatically on the frontend or inserted using a shortcode.
+No. Notices can display automatically or be inserted with a shortcode, the NoticeCraft Gutenberg block or the optional Elementor widget.
 
 = Does NoticeCraft require an external service? =
 No external service is required for the built-in notice functionality. The frontend retrieves notice data from your own WordPress REST API.
@@ -162,7 +180,7 @@ Yes. Choose left, center or right alignment for rotating messages, including fad
 Yes. Use the duplicate action in the notice dashboard to create a separate copy of an existing notice.
 
 = How do I insert a notice using a shortcode? =
-Use [noticecraft id="123"], replacing 123 with the ID of your notice.
+Use [noticecraft id="123"], replacing 123 with the ID of your notice. Choose Manual placement if you only want it to appear where inserted. Copy the shortcode from the dashboard or Integrations page.
 
 = Which timezone is used for scheduling? =
 NoticeCraft uses the WordPress website timezone. Check the website clock and timezone in the Scheduling section or change the timezone in WordPress Settings > General.
@@ -170,7 +188,42 @@ NoticeCraft uses the WordPress website timezone. Check the website clock and tim
 = Can I temporarily disable all notices? =
 Yes. Use the global display setting in NoticeCraft General Settings without deleting your saved notices.
 
+= How do I use NoticeCraft with Elementor? =
+Activate a notice, choose Manual placement for manual-only display, then add the NoticeCraft widget to your Elementor page. Select the notice and customize its widget appearance in the Style tab.
+
+= How do I use NoticeCraft with Gutenberg? =
+Add the NoticeCraft block to a page or post, select your notice and use the sidebar controls to adjust width and alignment. Choose Manual placement for manual-only display.
+
+= Why does my automatic notice disappear when I insert it manually? =
+When an eligible notice is inserted using Elementor, Gutenberg or a shortcode, manual placement takes priority over automatic placement on that page. It continues to appear automatically on other eligible pages. To display multiple notices, create a new notice or duplicate an existing one, activate it and assign its placement.
+
+= Can I customize ticker separators and notice icons? =
+Yes. Choose from 10 built-in SVG icons and 10 ticker separators using visual selection grids. Both offer a None option. The ticker separator is in the Content section.
+
+= Will deactivating NoticeCraft delete my notices? =
+No. Deactivation preserves saved notices and settings. To permanently remove NoticeCraft-owned data when deleting the plugin, enable the optional uninstall cleanup setting in General Settings before uninstalling. This is disabled by default.
+
+= Can I reduce animations for visitors who prefer reduced motion? =
+Yes. NoticeCraft includes a reduced-motion preference in General Settings and supports pausing ticker movement on hover and keyboard focus.
+
 == Changelog ==
+
+= 1.0.3 =
+* Explained automatic duplicate prevention and how to create or duplicate notices for multiple placements in the editor and integration guides.
+* Added a Gutenberg design preview, sidebar width and alignment controls, and a branded Elementor widget icon and search keywords.
+* Redesigned General Settings and added optional administrator, 404 and search-page exclusions, reduced-motion preference, default dismissal duration for new notices, and copyable system information.
+* Added individual ticker messages and optional links, drag-and-drop and keyboard-accessible ordering buttons.
+* Added 10 built-in SVG icons and 10 ticker separator designs, with visual selection grids, plus message font weight and button corner controls.
+* Added a dynamic Gutenberg block and Elementor widget for saved notices.
+* Added deactivation confirmation; saved data is preserved.
+* Review invitation appears after two days of use and at least one saved notice, with a 7-day reminder option.
+* Added native WordPress color pickers and moved ticker separator selection to Content.
+* Clarified manual placement for shortcode, Elementor and Gutenberg.
+* Added an Integrations guide with availability indicators, placement labels and copyable shortcodes.
+* Added optional pause on hover and configurable ticker separators.
+* Added a dismissible review invitation on the NoticeCraft dashboard.
+* Added an opt-in data cleanup setting for uninstall. Deactivation retains notices and settings.
+* Updated frontend and admin asset versions.
 
 = 1.0.2 =
 * Added sticky positioning, page and post targeting, exclusions and homepage targeting.
@@ -189,4 +242,4 @@ Yes. Use the global display setting in NoticeCraft General Settings without dele
 
 == Source Code ==
 
-All plugin source code is included in this package under the GPLv2 or later license. The PHP files, assets/admin.js, assets/front.js, assets/admin.css and assets/front.css are the editable source files used directly by WordPress. No compilation, bundling, minification, external source repository or build tools are required. The JavaScript uses browser APIs and the WordPress media library.
+All plugin source code is included in this package under the GPLv2 or later license. The PHP files, assets/admin.js, assets/front.js, assets/admin.css, assets/front.css, assets/block.js, assets/deactivate.js, assets/elementor-icon.css and assets/noticecraft-widget.svg are editable source files used directly by WordPress. No compilation, bundling, minification, external source repository or build tools are required. The JavaScript uses browser APIs and the WordPress media library.

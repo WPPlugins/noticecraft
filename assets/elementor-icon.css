@@ -1,0 +1,7 @@
+/* Local NoticeCraft widget artwork, no icon-font dependency. */
+.noticecraft-elementor-icon {
+    display:inline-block;
+    width:1em;
+    height:1em;
+    background: url('noticecraft-widget.svg') center / contain no-repeat;
+}

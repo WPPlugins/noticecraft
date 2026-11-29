@@ -272,14 +272,7 @@ body > .noticecraft-bar,body > .noticecraft-ticker {
         overflow-wrap: anywhere;
     }
 }
-@media(prefers-reduced-motion:reduce) {
-    .noticecraft-ticker .noticecraft-track {
-        animation: none!important;
-    }
-    .noticecraft-ticker .noticecraft-fader {
-        animation: none!important;
-    }
-}
+
 
 /* Optional sticky positioning and configurable floating offsets. */
 /* The stack is sticky, not its children: the in-flow notice rules remain intact. */
@@ -312,4 +305,40 @@ body.admin-bar > .noticecraft-stack-top { top: 32px; }
 .noticecraft-ticker .noticecraft-track-ready { animation: noticecraft-seamless var(--noticecraft-loop-duration,22s) linear infinite; }
 @keyframes noticecraft-seamless { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--noticecraft-distance,0px))); } }
 .noticecraft-ticker .noticecraft-fader { width: 100%; }
-@media (prefers-reduced-motion: reduce) { .noticecraft-ticker .noticecraft-track-ready { animation: none!important; } }
+
+
+.noticecraft-pause-hover .noticecraft-viewport:hover .noticecraft-track-ready, .noticecraft-ticker:focus-within .noticecraft-track-ready { animation-play-state: paused; }
+.noticecraft-notice .noticecraft-ticker-message {color:inherit;text-decoration:inherit;white-space:nowrap}
+.noticecraft-notice a.noticecraft-ticker-message:hover{text-decoration:underline}
+.noticecraft-notice .noticecraft-message,.noticecraft-notice .noticecraft-ticker-message{font-weight:var(--noticecraft-message-weight,inherit)}
+.noticecraft-notice[style*="--noticecraft-button-radius"] .noticecraft-button{border-radius:var(--noticecraft-button-radius)!important}
+.noticecraft-built-in-icon{flex:none;font-size:1.2em}
+.noticecraft-notice:focus-within .noticecraft-track{animation-play-state:paused!important}
+
+/* Inline page-builder notices remain inside their own container. */
+.noticecraft-shortcode { display:flex; min-width:0; max-width:100%; }
+.noticecraft-shortcode > .noticecraft-inline { position:relative!important; inset:auto!important; max-width:100%; min-width:0; z-index:1; }
+.noticecraft-shortcode > .noticecraft-inline.noticecraft-floating { width:min(var(--noticecraft-width,340px),100%); }
+.noticecraft-shortcode > .noticecraft-inline .noticecraft-message { overflow-wrap:anywhere; }
+.noticecraft-shortcode > .noticecraft-inline .noticecraft-inner { min-width:0; }
+
+/* Respect the visitor's preference without clipping or duplicating messages. */
+.noticecraft-static-messages { display:none; }
+@media (prefers-reduced-motion: reduce) {
+    .noticecraft-respect-motion .noticecraft-track { animation:none!important; transform:none!important; width:100%; }
+    .noticecraft-respect-motion .noticecraft-ticker-group { width:100%; flex:1 1 auto; flex-wrap:wrap; gap:8px 16px; padding-right:0; }
+    .noticecraft-respect-motion .noticecraft-ticker-group[aria-hidden="true"] { display:none; }
+    .noticecraft-respect-motion .noticecraft-fader { display:none; }
+    .noticecraft-respect-motion .noticecraft-static-messages { display:flex; flex-wrap:wrap; gap:8px 16px; }
+    .noticecraft-respect-motion .noticecraft-ticker-message { white-space:normal; overflow-wrap:anywhere; }
+}
+
+/* SVG symbols inherit the saved notice colors and scale with its text. */
+.noticecraft-built-in-icon, .noticecraft-dot { display:inline-flex; align-items:center; justify-content:center; flex:none; }
+.noticecraft-built-in-icon svg, .noticecraft-dot svg { display:block; width:1em; height:1em; flex:none; }
+
+/* Gutenberg inline placement: width is relative to the containing block. */
+.noticecraft-block-layout > .noticecraft-shortcode { width:var(--noticecraft-block-width,100%); max-width:100%; min-width:0; }
+.noticecraft-block-layout > .noticecraft-shortcode > .noticecraft-inline:not(.noticecraft-floating) { width:100%; }
+.noticecraft-block-preview .noticecraft-close:disabled { opacity:1; cursor:default; }
+.noticecraft-block-hint { font-size:12px; color:#646970; }
